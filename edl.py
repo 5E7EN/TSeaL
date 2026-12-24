@@ -1,3 +1,9 @@
+#!/usr/bin/env python3
+#
+# SPDX-FileCopyrightText: 2026 5E7EN <https://github.com/5E7EN>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+
 """
 Qualcomm EDL (Emergency Download) client.
 
