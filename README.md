@@ -24,36 +24,36 @@ Bootloader unlock for TCL Flip 3 (T435S, T435X, T435WS)
 - ADB/fastboot
 
 ## Process  
-### Please be meticulous in following the instructions. Limited support will be provided.  
 
 > [!CAUTION]
 > This process will factory reset your device! Ensure your files are backed up before continuing.  
 
-#### Tip: Replace (Ctrl/Cmd + H) each occurrence of `<device-model>` in the commands below with your device's model number (e.g. `t435s`) to target the right firehose loader for easy copy paste.
+> [!TIP]
+> Replace (Ctrl/Cmd + H) each occurrence of `<device-model>` in the commands below with your device's model number (e.g. `t435s`) to target the right firehose loader for easy copy paste.
 
 0. Clone the repo, open your favorite terminal, navigate to this dir, and connect your phone to the computer.
 1. Backup your stock bootloaders in case something goes wrong:
-    a. `python3 edl.py --loader loaders/<device-model>.mbn read sbl1 BACKUP/sbl1.mbn`
-    b. `python3 edl.py --loader loaders/<device-model>.mbn read aboot BACKUP/aboot.mbn`
+    1. `python3 edl.py --loader loaders/<device-model>.mbn read sbl1 BACKUP/sbl1.mbn`
+    2. `python3 edl.py --loader loaders/<device-model>.mbn read aboot BACKUP/aboot.mbn`
 2. Turn off your phone, hold both side volume buttons, and simultaneously hold the power button. Once the TCL logo appears, release all buttons, and when prompted, hold Vol Up until the phone enters EDL mode (blank screen).
 3. Flash the patched bootloaders:
-    a. `python3 edl.py --loader loaders/<device-model>.mbn write sbl1 images/sbl1_patched.mbn`
-    b. `python3 edl.py --loader loaders/<device-model>.mbn write aboot images/aboot_patched.mbn`
+    1. `python3 edl.py --loader loaders/<device-model>.mbn write sbl1 images/sbl1_patched.mbn`
+    2. `python3 edl.py --loader loaders/<device-model>.mbn write aboot images/aboot_patched.mbn`
 4. While holding the power button, **simultaneously** run the exploit script. Device will boot into fastboot mode (w/ TSeaL™ logo visible):
-    a. `python3 exploit.py --loader loaders/<device-model>.mbn`
+    1. `python3 exploit.py --loader loaders/<device-model>.mbn`
 5. Connect to fastboot and run commands:
-    a. `fastboot oem unlock`
-    b. `fastboot reboot`
+    1. `fastboot oem unlock`
+    2. `fastboot reboot`
 6. Wipe userdata (will take a few minutes):
-    a. `python3 edl.py --loader loaders/<device-model>.mbn erase userdata`
+    1. `python3 edl.py --loader loaders/<device-model>.mbn erase userdata`
 7. Restore stock bootloaders:
-    a. `python3 edl.py --loader loaders/<device-model>.mbn write aboot images/aboot_stock.mbn`
-    b. `python3 edl.py --loader loaders/<device-model>.mbn write sbl1 images/sbl1_stock.mbn`
+    1. `python3 edl.py --loader loaders/<device-model>.mbn write aboot images/aboot_stock.mbn`
+    2. `python3 edl.py --loader loaders/<device-model>.mbn write sbl1 images/sbl1_stock.mbn`
 8. Restart device:
-    - `python3 edl.py --loader loaders/<device-model>.mbn reset`
+    1. `python3 edl.py --loader loaders/<device-model>.mbn reset`
 
 #### Congratulations, your device will now boot with an unlocked bootloader!  
-You can now flash custom `boot.img`, `system`, `vendor`, etc. Be sure to use a vbmeta without dm-verity enforcement for any of the latter.  
+You can now use EDL to flash custom `boot.img`, `system`, `vendor`, etc. Be sure to use a vbmeta without dm-verity enforcement for any of the latter.  
 
 
 ## Credits
