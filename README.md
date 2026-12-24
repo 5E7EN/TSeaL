@@ -32,10 +32,10 @@ Bootloader unlock for TCL Flip 3 (T435S, T435X, T435WS)
 > Replace (Ctrl/Cmd + H) each occurrence of `<device-model>` in the commands below with your device's model number (e.g. `t435s`) to target the right firehose loader for easy copy paste.
 
 0. Clone the repo, open your favorite terminal, navigate to this dir, and connect your phone to the computer.
-1. Backup your stock bootloaders in case something goes wrong:
+1. Turn off your phone, hold both side volume buttons, and simultaneously hold the power button. Once the TCL logo appears, release all buttons, and when prompted, hold Vol Up until the phone enters EDL mode (blank screen).
+2. Backup your stock bootloaders in case something goes wrong:
     1. `python3 edl.py --loader loaders/<device-model>.mbn read sbl1 BACKUP/sbl1.mbn`
     2. `python3 edl.py --loader loaders/<device-model>.mbn read aboot BACKUP/aboot.mbn`
-2. Turn off your phone, hold both side volume buttons, and simultaneously hold the power button. Once the TCL logo appears, release all buttons, and when prompted, hold Vol Up until the phone enters EDL mode (blank screen).
 3. Flash the patched bootloaders:
     1. `python3 edl.py --loader loaders/<device-model>.mbn write sbl1 images/sbl1_patched.mbn`
     2. `python3 edl.py --loader loaders/<device-model>.mbn write aboot images/aboot_patched.mbn`
